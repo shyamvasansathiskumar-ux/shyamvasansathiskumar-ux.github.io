@@ -1,3 +1,4 @@
+@view-transition { navigation: auto; }
 /* The plain-English guide: a reading page in the house style, no 3D. */
 body.guide { background: var(--bg); }
 .guide main { padding-top: 72px; }

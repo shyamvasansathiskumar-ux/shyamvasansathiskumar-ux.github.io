@@ -37,7 +37,7 @@ function start() {
   /* ---------- materials: pearl, soft and warm ---------- */
   const pearl = (hex, rough = 0.3, irid = 0.4) => new THREE.MeshPhysicalMaterial({
     color: hex, roughness: rough, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12,
-    iridescence: irid, iridescenceIOR: 1.32, iridescenceThicknessRange: [180, 520],
+    iridescence: irid, iridescenceIOR: 1.32, iridescenceThicknessMinimum: 180, iridescenceThicknessMaximum: 520,
     sheen: 0.25, sheenColor: new THREE.Color(0xffffff), sheenRoughness: 0.5, envMapIntensity: 1.0 });
   const ivory = pearl(0xf4ebdc), sand = pearl(0xdcc19c), ink = pearl(0x2a241d, 0.22, 0.2);
   const lav = pearl(0xb9a6ee), peach = pearl(0xefae86), sage = pearl(0xaec79c), sky = pearl(0xa5c3e6), rose = pearl(0xe9a6b4), honey = pearl(0xe6c078);
@@ -149,15 +149,15 @@ function start() {
   size(); addEventListener("resize", size); onScroll();
 
   /* ---------- loop ---------- */
-  const clock = new THREE.Clock(); let running = false;
-  const go = () => { if (!running && !document.hidden) { running = true; clock.getDelta(); requestAnimationFrame(loop); } };
+  let last = 0, elapsed = 0, running = false;
+  const go = () => { if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
   document.addEventListener("visibilitychange", go);
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
   let frames = 0, slow = 0, lite = false, shownPast = false;
   function loop() {
     if (document.hidden) { running = false; return; }
     requestAnimationFrame(loop);
-    const dtRaw = clock.getDelta() || .016, dt = Math.min(.05, dtRaw), t = clock.elapsedTime;
+    const nowT = performance.now(), dtRaw = (nowT - last) / 1000 || .016, dt = Math.min(.05, dtRaw); last = nowT; elapsed += dtRaw; const t = elapsed;
     if (past) { if (!shownPast) { host.style.visibility = "hidden"; shownPast = true; } return; }
     if (shownPast) { host.style.visibility = ""; shownPast = false; }
     if (reduce && !need) return;

@@ -14,7 +14,7 @@ for page in ["index.html", "404.html"]:
         def rep(m):
             url = m.group(1).split("?")[0]
             if url.startswith(("http:", "https:", "//", "data:")): return m.group(0)
-            sri, v = digest(os.path.join(base, url))
+            sri, v = digest(os.path.join(base, url.lstrip("/")))
             if tag == "link": return f'<link rel="stylesheet" href="{url}?v={v}" integrity="{sri}">'
             return f'<script src="{url}?v={v}" integrity="{sri}"></script>'
         return rep

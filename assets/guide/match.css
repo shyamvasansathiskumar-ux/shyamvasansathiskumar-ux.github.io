@@ -1,0 +1,24 @@
+/* Brings the guide in line with the portfolio: same paper, type and plum accent. */
+@font-face { font-family: "TikTok Sans"; src: url("../fonts/tiktok-sans.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-italic.woff2") format("woff2"); font-style: italic; font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Departure Mono"; src: url("../fonts/departure-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@view-transition { navigation: auto; }
+:root {
+  --bg: #ece6da; --bg-2: #e4ddcf; --paper: #f5f1e9;
+  --ink: #1d1a16; --ink-2: #4a433a; --mute: #8a8174;
+  --line: rgba(29, 26, 22, .11); --line-2: rgba(29, 26, 22, .24);
+  --acc: #6b5b95; --acc-ink: #f5f1e9;
+  --serif: "TikTok Sans", ui-sans-serif, system-ui, sans-serif;
+  --sans: "TikTok Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html { background: var(--bg); }
+body { background: radial-gradient(60vmax 50vmax at 8% -10%, rgba(241, 199, 170, .7), transparent 70%), radial-gradient(60vmax 50vmax at 100% 10%, rgba(213, 202, 238, .7), transparent 70%), radial-gradient(60vmax 50vmax at 40% 110%, rgba(205, 218, 195, .6), transparent 70%) fixed, var(--bg); }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.045em; }
+h1 em, h2 em, h3 em, em { font-family: "Newsreader", Georgia, serif; font-style: italic; font-weight: 400; color: inherit; }
+::selection { background: #d5caee; color: var(--ink); }
+.display, .h1, .h2 { font-weight: 700; letter-spacing: -.055em; }
+.h3, .hero-sub { font-weight: 600; letter-spacing: -.035em; }
+footer .big { font-weight: 800; letter-spacing: -.07em; }
+.display em, .h1 em, .h2 em, .h3 em, .hero-sub em, footer .big em, .marquee span { font-family: "Newsreader", Georgia, serif; font-weight: 400; letter-spacing: -.02em; }
+.display em, .h1 em, .h2 em, .h3 em { color: var(--acc); }
+.marquee span::after { content: "·"; }
